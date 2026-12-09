@@ -14,6 +14,19 @@ from skimage import exposure, transform
 
 from detect_rods_skimage import measure_rods, plot_rods, read_image
 
+if __name__ == "__main__":
+    # --- Parameters (change to fit your experiment) ---
+    data_dir = Path(__file__).resolve().parent
+    image_name = "image2.lsm"
+    crop = (slice(150, -40), slice(50, -100))   # rows, columns to keep
+    model_name = "bact_fluor_omni"   # fluorescence; "bact_phase_omni" for phase contrast
+    upscale = 4              # Omnipose expects cells several px wide; ours are ~2 px
+    mask_threshold = 0.0     # lower -> larger/more cells, higher -> fewer
+    flow_threshold = 0.0     # 0 = no flow-error filtering (recommended by Omnipose)
+    min_aspect_ratio = 2     # remove round objects
+    extra_formats = ["pdf", "svg"]
+    show_figures = True      # close the windows to end the script
+    
     fig_dir = data_dir / "figures"
     fig_dir.mkdir(exist_ok=True)
     image_file = data_dir / image_name
